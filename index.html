@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hexfront</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8f0f2;--pn:#fff;--ln:#c3d5da;--tx:#10242b;--mu:#58737b;--hx:#d5e4e8;--hl:#aec7ce;--r:#e0392b;--b:#1b8fd6;--gd:#d99a00;--rl:#f6c9c4;--bl:#c3ddf5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b161b;--pn:#12232a;--ln:#254049;--tx:#e6f0f1;--mu:#86a2aa;--hx:#17313b;--hl:#2a4d5a;--r:#ff6254;--b:#43bdff;--gd:#ffd166}}
+:root[data-theme="dark"]{--bg:#0b161b;--pn:#12232a;--ln:#254049;--tx:#e6f0f1;--mu:#86a2aa;--hx:#17313b;--hl:#2a4d5a;--r:#ff6254;--b:#43bdff;--gd:#ffd166}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:radial-gradient(1100px 650px at 30% 0,var(--pn),var(--bg));color:var(--tx);font:500 15px/1.45 'Bricolage Grotesque',system-ui,sans-serif;min-height:100vh}
+.app{max-width:1100px;margin:0 auto;padding:14px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr) 290px}
+header{grid-column:1/-1;display:flex;align-items:center;gap:8px}
+h1{font-size:30px;margin:0;font-weight:800;letter-spacing:-.03em;flex:1}
+h2,h3{margin:0 0 6px;font-weight:800}
+.mu{color:var(--mu);font-size:13px;margin:4px 0 10px}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}}
+button{font:inherit;font-weight:700;border:1px solid var(--ln);background:var(--pn);color:var(--tx);border-radius:10px;padding:8px 13px;cursor:pointer}
+button:hover{border-color:var(--gd)}button:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
+button.pr{background:var(--gd);color:#241800;border-color:transparent}
+button.on{border-color:var(--gd);box-shadow:inset 0 0 0 1px var(--gd)}
+.sg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.pcs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pc{background:var(--pn);border:1px solid var(--ln);border-left:6px solid var(--c);border-radius:12px;padding:8px 12px;display:grid;transition:box-shadow .2s,transform .2s}
+.pc.on{box-shadow:0 0 0 2px var(--c);transform:translateY(-2px)}
+.pc span{color:var(--mu);font-size:13px}.pc b{color:var(--c);font-size:17px}
+#tb{height:6px;background:var(--ln);border-radius:3px;overflow:hidden;margin:10px 0 6px}
+#tf{height:100%;width:100%;background:var(--c,var(--gd));transition:width .1s linear}
+#st{margin:0 0 8px;min-height:22px;font-weight:600}
+#bw{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:6px}
+svg{display:block;width:100%;height:auto;max-height:74vh}
+.hx{fill:var(--hx);stroke:var(--hl);stroke-width:1.5}
+g[data-q]:hover>.hx{fill:var(--hl)}
+.nm{text-anchor:middle;dominant-baseline:central;font-weight:800;font-size:14px;pointer-events:none}
+.sel{fill:none;stroke:var(--gd);stroke-width:3.5;pointer-events:none}
+.tg,.fc{fill:none;stroke-width:3;pointer-events:none}
+.tg{stroke-dasharray:5 4;animation:dash 1s linear infinite}.tg.ok{stroke:#27b35f}.tg.no{stroke:#e5484d}.tg.j{stroke-width:4}
+.fc{stroke:var(--gd);animation:pulse 1s ease-in-out infinite alternate}
+.pop,.bu{transform-box:fill-box;transform-origin:center}.pop{animation:pop .4s ease-out}
+.bu{fill:none;stroke:var(--gd);stroke-width:3;animation:burst .55s ease-out forwards;pointer-events:none}
+.gh{pointer-events:none;transition:transform .26s ease-out,opacity .32s}
+@keyframes dash{to{stroke-dashoffset:-18}}@keyframes pulse{to{opacity:.35}}
+@keyframes pop{from{transform:scale(.3);opacity:.2}60%{transform:scale(1.18)}to{transform:scale(1);opacity:1}}
+@keyframes burst{from{transform:scale(.5);opacity:1}to{transform:scale(4);opacity:0}}
+aside{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:14px;align-self:start}
+aside p{margin:10px 0 4px}aside ol{margin:6px 0 0;padding-left:18px;color:var(--mu);font-size:13px}
+input[type=range]{width:100%;accent-color:var(--gd)}
+#ts{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:12;max-width:90vw;text-align:center}
+#ts.on{opacity:1}
+#ov{position:fixed;inset:0;background:rgba(5,12,15,.74);display:grid;place-items:center;z-index:10;padding:16px;overflow:auto}
+#ov[hidden]{display:none}
+.cd{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:22px;max-width:430px;width:100%}
+.cd button{margin:0 6px 6px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="app">
+<header><h1>Hexfront</h1><button id="mu" onclick="tm()">Sound on</button><button onclick="setup()">New game</button></header>
+<main><div class="pcs" id="pcs"></div><div id="tb"><div id="tf"></div></div><p id="st"></p>
+<div id="bw"><svg id="sv" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hexfront board"></svg></div></main>
+<aside id="side"></aside></div>
+<div id="ts"></div><div id="ov" hidden></div>
+<script>
+const S=30,S3=Math.sqrt(3),D=[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]],K=(q,r)=>q+','+r,NM=['Red','Blue'],$=i=>document.getElementById(i);
+const xy=(q,r)=>[S*S3*(q+r/2),S*1.5*r];
+const HP=[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i+30);return((S-1.5)*Math.cos(a)).toFixed(1)+','+((S-1.5)*Math.sin(a)).toFixed(1)}).join(' ');
+const HS=[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i+30);return(22*Math.cos(a)).toFixed(1)+','+(22*Math.sin(a)).toFixed(1)}).join(' ');
+const CL=o=>'var(--'+(o?'b':'r')+')';
+let G=null,cfg={n:6,a:0,t:20},sel=null,pend=null,tmr=null,tleft=0,over=false,au=null,mute=false;
+/* ---------- sound ---------- */
+function snd(t){if(mute)return;try{au=au||new(window.AudioContext||window.webkitAudioContext)();const c=au;if(c.state==='suspended')c.resume();const n0=c.currentTime;
+const tone=(f,d,ty,v,at,f2)=>{const o=c.createOscillator(),g=c.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f,n0+(at||0));if(f2)o.frequency.exponentialRampToValueAtTime(f2,n0+(at||0)+d);g.gain.setValueAtTime(v||.12,n0+(at||0));g.gain.exponentialRampToValueAtTime(.001,n0+(at||0)+d);o.connect(g);g.connect(c.destination);o.start(n0+(at||0));o.stop(n0+(at||0)+d+.03)};
+({move:()=>tone(300,.13,'triangle',.15,0,520),rot:()=>tone(700,.05,'square',.04),build:()=>{tone(110,.25,'sawtooth',.12,0,60);tone(660,.2,'sine',.1,.08)},kill:()=>{tone(240,.25,'sawtooth',.13,0,50);tone(90,.3,'square',.09)},cap:()=>[440,550,660,880].forEach((f,i)=>tone(f,.18,'triangle',.12,i*.07)),dest:()=>tone(170,.45,'sawtooth',.13,0,35),err:()=>tone(140,.15,'square',.07),tick:()=>tone(900,.04,'square',.04),win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.32,'triangle',.13,i*.13)),pass:()=>tone(250,.08,'sine',.06)})[t]()}catch(e){}}
+function tm(){mute=!mute;$('mu').textContent=mute?'Sound off':'Sound on'}
+/* ---------- helpers ---------- */
+const inB=(q,r)=>q>=0&&r>=0&&q<G.n&&r<G.n;
+const free=p=>Object.values(G.tiles).filter(t=>t.o===p);
+const fsold=p=>free(p).reduce((a,t)=>a+t.n,0);
+const shs=p=>Object.values(G.sh).filter(s=>s.o===p);
+const tot=p=>fsold(p)+shs(p).reduce((a,s)=>a+s.n,0);
+function toast(m){const t=$('ts');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
+function ov(h){$('ov').innerHTML='<div class="cd">'+h+'</div>';$('ov').hidden=false}
+function hideOv(){$('ov').hidden=true}
+/* ---------- setup ---------- */
+function pick(k,v){cfg[k]=v;setup()}
+function setup(){clearInterval(tmr);const sg=(k,vs,f)=>'<div class="sg">'+vs.map(v=>`<button class="${cfg[k]===v?'on':''}" onclick="pick('${k}',${v})">${f(v)}</button>`).join('')+'</div>';
+const live=G&&G.phase==='play'&&!over;
+ov(`<h2>Hexfront</h2><p class="mu">Two players, one screen. No luck, no hidden information.</p><b>Board</b>${sg('n',[4,6,8,10],v=>v+'×'+v)}<b>Soldiers each</b>${sg('a',[0,20,30,40],v=>v?v:'Auto')}<b>Turn timer</b>${sg('t',[0,10,20,30],v=>v?v+'s':'Off')}<p class="mu">Each turn you move, rotate, build or pass. A tile hit from the side or back dies, however big. Head-on, the attacker needs more soldiers. Strongholds lock soldiers forever and start empty: a wall of three near your corner, plus a front line toward the middle. Auto soldiers gives 5 per board width. Run out of time and the turn is a pass.</p><button class="pr" onclick="start()">Start new game</button>${live?'<button onclick="resume()">Resume game</button>':''}`)}
+function start(){hideOv();newGame()}
+function resume(){hideOv();startTimer()}
+/* ---------- game ---------- */
+function newGame(){clearInterval(tmr);const n=cfg.n,a=cfg.a||5*n;
+G={n,tiles:{},sh:{},turn:0,phase:'face',faceFor:0,log:[],count:0,flash:{},ghost:null,st:[[0,0],[n-1,n-1]]};
+const rs=[[2,0],[1,1],[0,2]];if(n>4)for(let q=0;q<=n-2;q+=2)rs.push([q,n-2-q]);
+rs.forEach(p=>{G.sh[K(p[0],p[1])]={o:0,n:0};G.sh[K(n-1-p[0],n-1-p[1])]={o:1,n:0}});
+G.tiles[K(0,0)]={o:0,n:a,f:0};G.tiles[K(n-1,n-1)]={o:1,n:a,f:3};
+sel=null;pend=null;over=false;render()}
+function targets(q,r,T){const d=D[T.f],a=[q+d[0],r+d[1]],o=[];if(!inB(a[0],a[1]))return o;o.push({q:a[0],r:a[1],j:0});
+const s=G.sh[K(a[0],a[1])];if(s&&s.o===T.o){const b=[a[0]+d[0],a[1]+d[1]];if(inB(b[0],b[1]))o.push({q:b[0],r:b[1],j:1})}return o}
+function okm(T,tg,k){const key=K(tg.q,tg.r),E=G.tiles[key],H=G.sh[key];
+if(E&&E.o!==T.o)return E.f!==(T.f+3)%6||k>E.n;if(H&&H.o!==T.o)return k>H.n;return true}
+function hexClick(q,r){if(over||pend)return;
+if(G.phase==='face'){const p=G.faceFor,s=G.st[p],d=(p?[3,4]:[0,1]).find(d=>s[0]+D[d][0]===q&&s[1]+D[d][1]===r);if(d===undefined)return;
+G.tiles[K(s[0],s[1])].f=d;snd('rot');if(p===0)G.faceFor=1;else{G.phase='play';G.turn=0;startTimer()}render();return}
+const T=G.tiles[K(q,r)];
+if(sel){const S0=G.tiles[K(sel.q,sel.r)],tg=targets(sel.q,sel.r,S0).find(t=>t.q===q&&t.r===r);if(tg){tryMove(S0,tg,sel.k);return}}
+if(T&&T.o===G.turn){sel=(sel&&sel.q===q&&sel.r===r)?null:{q,r,k:T.n};snd('rot');render();return}
+if(sel){sel=null;render()}}
+function tryMove(T,tg,k){const key=K(tg.q,tg.r),E=G.tiles[key],H=G.sh[key];
+if(!okm(T,tg,k)){toast(E&&E.o!==T.o?'Head-on: send more than '+E.n+' soldiers.':'That stronghold holds '+H.n+'. Send more than that.');snd('err');return}
+const fq=sel.q,fr=sel.r;
+if(H&&H.o!==T.o){pend={fq,fr,tg,k};ov(`<h3>Stronghold falls</h3><p class="mu">${k} soldiers beat ${H.n}. Choose what happens.</p><button class="pr" onclick="choose('cap')">Capture</button><p class="mu">You gain 1 stronghold, they lose 1. Your soldiers are locked inside.</p><button onclick="choose('des')">Destroy</button><p class="mu">They lose 1 stronghold. Your soldiers stay free.</p><button onclick="cancelPend()">Cancel</button>`);return}
+exec(fq,fr,tg,k,'')}
+function choose(m){if(!pend)return;const p=pend;pend=null;hideOv();exec(p.fq,p.fr,p.tg,p.k,m)}
+function cancelPend(){pend=null;hideOv()}
+function exec(fq,fr,tg,k,mode){const T=G.tiles[K(fq,fr)],d=T.f,p=T.o,key=K(tg.q,tg.r),E=G.tiles[key],H=G.sh[key];
+G.flash={};G.ghost={a:xy(fq,fr),b:xy(tg.q,tg.r),o:p};
+T.n-=k;if(T.n<=0)delete G.tiles[K(fq,fr)];
+let m=NM[p]+' moved '+k,s='move';
+if(E&&E.o===p){E.n+=k;m+=' and merged';G.flash[key]=1}
+else if(E){const kill=E.f!==(d+3)%6;G.tiles[key]={o:p,n:k,f:d};m=NM[p]+(kill?' hit the flank and killed ':' won head-on against ')+E.n;s='kill';G.flash[key]=2}
+else if(H&&H.o===p){H.n+=k;m+=' into a stronghold (locked)';G.flash[key]=1}
+else if(H){if(mode==='cap'){H.o=p;H.n=k;m=NM[p]+' captured a stronghold';s='cap'}else{delete G.sh[key];G.tiles[key]={o:p,n:k,f:d};m=NM[p]+' destroyed a stronghold';s='dest'}G.flash[key]=2}
+else{G.tiles[key]={o:p,n:k,f:d};G.flash[key]=1;if(tg.j)m+=' (jump)'}
+endTurn(m,s)}
+function rot(d){if(over||pend||G.phase!=='play'||!sel)return;const T=G.tiles[K(sel.q,sel.r)];if(!T||T.f===d)return;T.f=d;G.flash={};endTurn(NM[T.o]+' rotated a tile','rot')}
+function build(){if(over||pend||G.phase!=='play'||!sel)return;const key=K(sel.q,sel.r),T=G.tiles[key];if(!T)return;
+delete G.tiles[key];G.sh[key]={o:T.o,n:T.n};G.flash={};G.flash[key]=1;endTurn(NM[T.o]+' built a stronghold with '+T.n,'build')}
+function pass(){if(over||pend||G.phase!=='play')return;endTurn(NM[G.turn]+' passed','pass')}
+function draw(){if(over||pend||G.phase!=='play')return;ov(`<h3>Draw?</h3><p class="mu">Both players must agree.</p><button class="pr" onclick="finish(-1,'Draw by agreement.')">We agree</button><button onclick="hideOv()">Keep playing</button>`)}
+function endTurn(m,s){G.log.unshift(m);G.log.length=Math.min(G.log.length,6);snd(s);G.count++;sel=null;pend=null;
+if(checkEnd())return;G.turn^=1;render();startTimer();
+if(!free(G.turn).length){const g=G,c=G.count;setTimeout(()=>{if(G===g&&g.count===c&&!over&&$('ov').hidden)pass()},1000)}}
+function checkEnd(){const f=[free(0).length,free(1).length],s=[shs(0).length,shs(1).length];let w=null,y='';
+if(!s[0]||!s[1]){w=s[0]?0:1;y='Takeover: every enemy stronghold is gone.'}
+else if(!f[0]&&!f[1]){const a=tot(0),b=tot(1);w=s[0]!==s[1]?(s[0]>s[1]?0:1):a!==b?(a>b?0:1):-1;y='Both sides are locked out. '+(s[0]!==s[1]?'More strongholds wins.':a!==b?'Strongholds tie, so total soldiers decide.':'Everything is tied.')}
+else if(!f[0]&&s[1]>s[0]){w=1;y='Lock-out: Red has no free soldiers and fewer strongholds.'}
+else if(!f[1]&&s[0]>s[1]){w=0;y='Lock-out: Blue has no free soldiers and fewer strongholds.'}
+if(w===null)return false;finish(w,y);return true}
+function finish(w,y){over=true;clearInterval(tmr);sel=null;pend=null;render();snd(w<0?'pass':'win');
+ov(`<h2 style="color:${w<0?'var(--tx)':CL(w)}">${w<0?'Draw':NM[w]+' wins'}</h2><p class="mu">${y}</p><button class="pr" onclick="start()">Play again</button><button onclick="setup()">Change setup</button>`)}
+/* ---------- timer ---------- */
+function startTimer(){clearInterval(tmr);const b=$('tb');b.style.visibility=cfg.t?'visible':'hidden';if(!cfg.t||over||G.phase!=='play')return;
+b.style.setProperty('--c',CL(G.turn));tleft=cfg.t;$('tf').style.width='100%';
+tmr=setInterval(()=>{tleft-=.1;if(tleft<=0){clearInterval(tmr);pend=null;hideOv();toast(NM[G.turn]+' ran out of time.');pass()}
+else{$('tf').style.width=(tleft/cfg.t*100)+'%';if(tleft<5.05&&Math.abs(tleft-Math.round(tleft))<.05)snd('tick')}},100)}
+/* ---------- render ---------- */
+function board(){const n=G.n,fl=G.flash;G.flash={};let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,h='';
+const T0=sel&&G.tiles[K(sel.q,sel.r)],tgs=T0?targets(sel.q,sel.r,T0):[];
+const fo=G.phase==='face'?(G.faceFor?[3,4]:[0,1]).map(d=>{const s=G.st[G.faceFor];return K(s[0]+D[d][0],s[1]+D[d][1])}):[];
+for(let r=0;r<n;r++)for(let q=0;q<n;q++){const p=xy(q,r),k=K(q,r),T=G.tiles[k],H=G.sh[k],f=fl[k];
+x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);
+h+=`<g data-q="${q}" data-r="${r}" transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><polygon class="hx" points="${HP}"/>`;
+if(H){const c=CL(H.o);h+=`<g class="${f?'pop':''}"><polygon points="${HS}" fill="var(--${H.o?'b':'r'}l)" stroke="${c}" stroke-width="3.5" stroke-linejoin="miter"/><text class="nm" fill="#07161c">${H.n}</text></g>`}
+if(T){const c=CL(T.o);h+=`<g class="${f?'pop':''}"><circle r="15" fill="${c}"/><path d="M25.5 0L17.5 -6.5L17.5 6.5Z" fill="${c}" transform="rotate(${T.f*60})"/><text class="nm" fill="#07161c">${T.n}</text></g>`}
+if(f===2)h+='<circle class="bu" r="10"/>';
+if(sel&&sel.q===q&&sel.r===r)h+=`<polygon class="sel" points="${HP}"/>`;
+const tg=tgs.find(t=>t.q===q&&t.r===r);if(tg)h+=`<circle class="tg ${okm(T0,tg,sel.k)?'ok':'no'}${tg.j?' j':''}" r="${tg.j?24:21}"/>`;
+if(fo.includes(k))h+='<circle class="fc" r="20"/>';
+h+='</g>'}
+const m=S+4,sv=$('sv');sv.setAttribute('viewBox',`${x0-m} ${y0-m} ${x1-x0+2*m} ${y1-y0+2*m}`);sv.innerHTML=h;
+if(G.ghost){const g=G.ghost;G.ghost=null;sv.insertAdjacentHTML('beforeend',`<g class="gh" style="transform:translate(${g.a[0]}px,${g.a[1]}px)"><circle r="13" fill="${CL(g.o)}" fill-opacity=".85"/></g>`);
+const el=sv.lastChild;requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transform=`translate(${g.b[0]}px,${g.b[1]}px)`;el.style.opacity=0}));setTimeout(()=>el.remove(),450)}}
+function setK(v){if(!sel)return;const T=G.tiles[K(sel.q,sel.r)];sel.k=Math.max(1,Math.min(T.n,Math.round(+v)));$('kv').textContent=sel.k;$('ks').value=sel.k;board()}
+function panel(){let h='';
+[0,1].forEach(i=>{const f=fsold(i);h+=`<div class="pc${G.turn===i&&!over&&G.phase==='play'?' on':''}" style="--c:${CL(i)}"><b>${NM[i]}</b><span>${shs(i).length} strongholds</span><span>${f} free · ${tot(i)-f} locked</span></div>`});
+$('pcs').innerHTML=h;h='';
+const T=sel&&G.tiles[K(sel.q,sel.r)];
+if(G.phase==='play'&&!over){if(T)h+=`<b>Send <span id="kv">${sel.k}</span> of ${T.n}</b><input id="ks" type="range" min="1" max="${T.n}" value="${sel.k}" oninput="setK(this.value)" aria-label="Soldiers to send"><div class="sg"><button onclick="setK(1)">1</button><button onclick="setK(Math.ceil(${T.n}/2))">Half</button><button onclick="setK(${T.n})">All</button></div><b>Face</b><div class="sg">${['→','↘','↙','←','↖','↗'].map((a,d)=>`<button class="${T.f===d?'on':''}" aria-label="Face direction ${d+1}" onclick="rot(${d})">${a}</button>`).join('')}</div><button class="pr" onclick="build()">Build stronghold here</button> `;
+h+=`<div class="sg" style="margin-top:10px"><button onclick="pass()">Pass</button><button onclick="draw()">Draw</button></div>`}
+h+=`<p><b>Recent moves</b></p><ol>${G.log.map(l=>'<li>'+l+'</li>').join('')||'<li>No moves yet.</li>'}</ol>`;$('side').innerHTML=h}
+function status(){let s;const e=$('st');
+if(over)s='Game over.';else if(G.phase==='face')s=NM[G.faceFor]+': choose which way your army faces. Click a glowing hex.';
+else if(!free(G.turn).length)s=NM[G.turn]+' has no free soldiers and must pass.';
+else s=sel?'Click the dashed hex ahead to move, or rotate, build or pass.':NM[G.turn]+'’s turn. Select one of your tiles.';
+e.textContent=s;e.style.borderLeft='5px solid '+(G.phase==='face'?CL(G.faceFor):CL(G.turn));e.style.paddingLeft='10px'}
+function render(){board();panel();status()}
+$('sv').addEventListener('click',e=>{const g=e.target.closest('[data-q]');if(g)hexClick(+g.dataset.q,+g.dataset.r)});
+newGame();setup();
+</script></body></html>
